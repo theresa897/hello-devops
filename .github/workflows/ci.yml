@@ -9,19 +9,19 @@ jobs:
  test-and-build:
   runs-on: ubuntu-latest
   steps:
-   -name: Get the code
-   uses: actions/checkout@v4
+   - name: Get the code
+     uses: actions/checkout@v4
 
-   -name: Set up Python
-   uses: actions/setup-python@v5
-   width:
-    python-version: "3.12"
+   - name: Set up Python
+     uses: actions/setup-python@v5
+     with:
+      python-version: "3.12"
 
-   -name: Install dependecies
-   run: pip install -r requirements-dev.txt
+   - name: Install dependecies
+     run: pip install -r requirements-dev.txt
 
-   -name: Run tests
-   run: pytest
+   - name: Run tests
+     run: pytest
 
-   -name: Build Docker image
-   run: docker build -t hello-devops .
+   - name: Build Docker image
+     run: docker build -t hello-devops .
