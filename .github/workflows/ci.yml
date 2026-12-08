@@ -26,6 +26,7 @@ jobs:
    - name: Build Docker image
      run: docker build -t hello-devops .
 
+
  publish:
    needs: test-and-build
    if: github.event_name == 'push'
