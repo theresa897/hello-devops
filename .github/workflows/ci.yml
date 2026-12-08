@@ -25,3 +25,24 @@ jobs:
 
    - name: Build Docker image
      run: docker build -t hello-devops .
+
+ publish:
+   needs: test-and-build
+   if: github.event_name == 'push'
+   runs-on: ubuntu-latest
+   permissions:
+    contents: read
+    packages: write
+   steps:
+    - name: Get the code
+      uses: actions/checkout@v4
+
+    - name: Log in to GitHub Container Registry
+      run: echo "*${{ secrets.GITHUB_TOKEN }}" | docker login ghcr.io -U ${{ github.actor }} --password-stdin
+
+    - name: Build the image
+      run: docker build -t ghcr.io/theresa897/hello-devops:latest .
+
+    - name: Publish the image
+      run: docker push ghcr.io/theresa897/hello-devops:latest
+
