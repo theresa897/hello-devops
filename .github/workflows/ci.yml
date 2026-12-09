@@ -35,7 +35,8 @@ jobs:
     contents: read
     packages: write
    env:
-    IMAGE: ghcr.io/theresa897/hello-devops:latest
+    IMAGE: ghcr.io/theresa897/hello-devops
+    SHA: ${{ github.sha }}
    steps:
     - name: Get the code
       uses: actions/checkout@v4
@@ -45,8 +46,8 @@ jobs:
        TOKEN: ${{ secrets.GITHUB_TOKEN }}
       run: echo "$TOKEN" | docker login ghcr.io -u "$GITHUB_ACTOR" --password-stdin
 
-    - name: Build the image
-      run: docker build -t "$IMAGE" .
+    - name: Build the image with two tags
+      run: docker build -t "$IMAGE:latest" -t "$IMAGE:$SHA" .
 
     - name: Publish the image
-      run: docker push "$IMAGE"
+      run: docker push --all-tags "$IMAGE"
